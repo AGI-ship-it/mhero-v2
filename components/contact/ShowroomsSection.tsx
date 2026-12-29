@@ -1,0 +1,95 @@
+"use client";
+
+import { useState } from "react";
+import Image from "next/image";
+import Section from "@/components/ui/Section";
+import { useLocale } from "@/components/i18n/LocaleProvider";
+import { LOCATIONS, type LocationType } from "@/lib/showrooms";
+
+type Filter = "all" | LocationType;
+
+const FILTERS: Filter[] = ["all", "showroom", "service"];
+
+const PHONE_HREF = "tel:80064370"; // 800 MHER0
+
+export default function ShowroomsSection() {
+  const { dict } = useLocale();
+  const t = dict.showrooms;
+  const [filter, setFilter] = useState<Filter>("all");
+  const visible = LOCATIONS.filter((location) => filter === "all" || location.type === filter);
+
+  return (
+    <Section id="showrooms" tone="tint" className="!bg-mhero-white">
+      <div className="mb-8 flex max-w-2xl flex-col gap-4">
+        <h2 className="heading-2">{t.title}</h2>
+        <p className="text-base text-mhero-steel md:text-lg">
+          {t.description} {t.callPrefix}{" "}
+          <a href={PHONE_HREF} className="link-underline whitespace-nowrap font-semibold text-mhero-black">
+            <bdi>{dict.contact.phoneValue}</bdi>
+          </a>
+          .
+        </p>
+      </div>
+
+      <div role="group" aria-label={t.filterLabel} className="mb-8 flex flex-wrap gap-2">
+        {FILTERS.map((option) => (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={filter === option}
+            onClick={() => setFilter(option)}
+            className={`border px-4 py-2 text-sm font-semibold leading-[1.4] transition-colors ${
+              filter === option
+                ? "border-mhero-black bg-mhero-black text-white"
+                : "border-mhero-fog bg-white text-mhero-black hover:border-mhero-black"
+            }`}
+          >
+            {t.filters[option]}
+          </button>
+        ))}
+      </div>
+
+      <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {visible.map((location) => {
+          const { name, address, hours } = t.locations[location.id];
+          return (
+            <li key={location.id} className="flex flex-col border border-mhero-fog bg-white">
+              <div className="relative aspect-[16/9] w-full overflow-hidden">
+                <Image
+                  src={location.image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover object-top"
+                />
+              </div>
+              <div className="flex flex-1 flex-col items-start gap-2 p-6">
+                <span
+                  className={`mb-1 px-2 py-2 text-xs font-semibold uppercase leading-[1.4] tracking-[2px] ${
+                    location.type === "service" ? "bg-mhero-black text-white" : "bg-mhero-primary text-mhero-black"
+                  }`}
+                >
+                  {t.types[location.type]}
+                </span>
+                <h3 className="heading-4">{name}</h3>
+                <p className="text-sm text-mhero-steel">{address}</p>
+                <p className="mb-auto text-xs font-medium uppercase leading-[1.6] tracking-[2px] text-mhero-steel">
+                  {hours}
+                </p>
+                <a
+                  href={`https://www.google.com/maps/dir/?api=1&destination=${location.coords}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${t.getDirections}: ${name}`}
+                  className="link-underline mt-6 text-sm font-semibold text-mhero-black"
+                >
+                  {t.getDirections} <span aria-hidden="true" className="inline-block rtl:rotate-180">→</span>
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
+  );
+}
