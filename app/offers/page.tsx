@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   description: "Explore current MHERO offers and promotions.",
 };
 
-export default function OffersPage() {
-  const { locale, dict } = getServerDictionary();
+export default async function OffersPage() {
+  const { locale, dict } = await getServerDictionary();
   const offers = getOffers(locale).filter((o) => o.live !== false);
 
   return (

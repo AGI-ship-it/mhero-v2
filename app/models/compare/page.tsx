@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "Compare MHERO Model 1 and Model 2 side by side.",
 };
 
-export default function ComparePage() {
-  const { dict } = getServerDictionary();
+export default async function ComparePage() {
+  const { dict } = await getServerDictionary();
 
   return (
     <>

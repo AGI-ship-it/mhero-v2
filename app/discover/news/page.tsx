@@ -15,8 +15,8 @@ const NEWS_IMAGES: Record<string, string> = {
   "mhero-opens-flagship-showroom": IMAGES.gallery.blogLifeWithMhero,
 };
 
-export default function NewsListPage() {
-  const { locale, dict } = getServerDictionary();
+export default async function NewsListPage() {
+  const { locale, dict } = await getServerDictionary();
   const news = getNews(locale);
 
   return (

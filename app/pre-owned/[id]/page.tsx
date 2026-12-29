@@ -16,11 +16,8 @@ export function generateStaticParams() {
   return vehiclesEn.map((v) => ({ id: v.id }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { id: string };
-}): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const vehicle = vehiclesEn.find((v) => v.id === params.id);
   if (!vehicle) return {};
   return {
@@ -29,12 +26,9 @@ export function generateMetadata({
   };
 }
 
-export default function PreOwnedDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
-  const { locale, dict } = getServerDictionary();
+export default async function PreOwnedDetailPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
+  const { locale, dict } = await getServerDictionary();
   const vehicle = getPreOwned(locale).find((v) => v.id === params.id);
   if (!vehicle) notFound();
 

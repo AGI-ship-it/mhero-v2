@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "Get in touch with the MHERO team.",
 };
 
-export default function ContactPage() {
-  const { dict } = getServerDictionary();
+export default async function ContactPage() {
+  const { dict } = await getServerDictionary();
   const rows = [
     [dict.contact.phone, dict.contact.phoneValue],
     [dict.contact.whatsapp, dict.contact.whatsappMessage],

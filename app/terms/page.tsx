@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: "Terms and conditions for using the MHERO website.",
 };
 
-export default function TermsPage() {
-  const { dict } = getServerDictionary();
+export default async function TermsPage() {
+  const { dict } = await getServerDictionary();
 
   const sections: PolicySection[] = dict.legal.termsSections.map((s, i) => ({
     id: `section-${i}`,

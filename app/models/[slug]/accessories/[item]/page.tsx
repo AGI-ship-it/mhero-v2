@@ -18,7 +18,8 @@ export function generateStaticParams() {
   return modelsEn.flatMap((m) => getModelAccessories(m.slug).map((a) => ({ slug: m.slug, item: a.slug })));
 }
 
-export function generateMetadata({ params }: { params: { slug: string; item: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string; item: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const model = modelsEn.find((m) => m.slug === params.slug);
   const item = getModelAccessories(params.slug).find((a) => a.slug === params.item);
   if (!model || !item) return {};
@@ -28,8 +29,9 @@ export function generateMetadata({ params }: { params: { slug: string; item: str
   };
 }
 
-export default function AccessoryPage({ params }: { params: { slug: string; item: string } }) {
-  const { locale, dict } = getServerDictionary();
+export default async function AccessoryPage(props: { params: Promise<{ slug: string; item: string }> }) {
+  const params = await props.params;
+  const { locale, dict } = await getServerDictionary();
   const ar = locale === "ar";
   const model = getModels(locale).find((m) => m.slug === params.slug);
   if (!model) notFound();

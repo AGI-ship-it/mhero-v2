@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: "How MHERO collects, uses, and protects your personal data.",
 };
 
-export default function PrivacyPolicyPage() {
-  const { dict } = getServerDictionary();
+export default async function PrivacyPolicyPage() {
+  const { dict } = await getServerDictionary();
 
   return (
     <>

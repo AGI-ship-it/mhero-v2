@@ -10,12 +10,9 @@ export const metadata: Metadata = {
   description: "Estimate your monthly payments for any MHERO model.",
 };
 
-export default function FinanceCalculatorPage({
-  searchParams,
-}: {
-  searchParams: { model?: string };
-}) {
-  const { dict } = getServerDictionary();
+export default async function FinanceCalculatorPage(props: { searchParams: Promise<{ model?: string }> }) {
+  const searchParams = await props.searchParams;
+  const { dict } = await getServerDictionary();
 
   return (
     <>

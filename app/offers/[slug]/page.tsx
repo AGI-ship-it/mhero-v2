@@ -24,7 +24,8 @@ export function generateStaticParams() {
   return offersEn.map((o) => ({ slug: o.slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const offer = offersEn.find((o) => o.slug === params.slug);
   if (!offer) return {};
   return { title: offer.title, description: offer.shortDescription };
@@ -45,8 +46,9 @@ function Head({ eyebrowText, title, lede, dark }: { eyebrowText: string; title: 
   );
 }
 
-export default function OfferDetailPage({ params }: { params: { slug: string } }) {
-  const { locale, dict } = getServerDictionary();
+export default async function OfferDetailPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const { locale, dict } = await getServerDictionary();
   const offer = getOffers(locale).find((o) => o.slug === params.slug);
   if (!offer) notFound();
 

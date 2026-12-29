@@ -34,11 +34,8 @@ export function generateStaticParams() {
   return modelsEn.map((m) => ({ slug: m.slug }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const model = modelsEn.find((m) => m.slug === params.slug);
   if (!model) return {};
   return {
@@ -47,12 +44,9 @@ export function generateMetadata({
   };
 }
 
-export default function ModelDetailPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const { locale, dict } = getServerDictionary();
+export default async function ModelDetailPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const { locale, dict } = await getServerDictionary();
   const model = getModels(locale).find((m) => m.slug === params.slug);
   if (!model) notFound();
 

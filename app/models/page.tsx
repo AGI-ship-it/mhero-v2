@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   description: "Explore the full MHERO model range.",
 };
 
-export default function ModelsOverviewPage() {
-  const { locale, dict } = getServerDictionary();
+export default async function ModelsOverviewPage() {
+  const { locale, dict } = await getServerDictionary();
   const models = getModels(locale);
 
   return (

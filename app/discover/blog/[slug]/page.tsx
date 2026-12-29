@@ -20,22 +20,16 @@ export function generateStaticParams() {
   return postsEn.map((p) => ({ slug: p.slug }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const post = postsEn.find((p) => p.slug === params.slug);
   if (!post) return {};
   return { title: post.title, description: post.excerpt };
 }
 
-export default function BlogDetailPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const { locale, dict } = getServerDictionary();
+export default async function BlogDetailPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const { locale, dict } = await getServerDictionary();
   const post = getBlog(locale).find((p) => p.slug === params.slug);
   if (!post) notFound();
 

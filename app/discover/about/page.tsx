@@ -13,8 +13,8 @@ export const metadata: Metadata = {
   description: "Learn about MHERO's brand story, mission, and vision.",
 };
 
-export default function AboutPage() {
-  const { dict } = getServerDictionary();
+export default async function AboutPage() {
+  const { dict } = await getServerDictionary();
 
   return (
     <>

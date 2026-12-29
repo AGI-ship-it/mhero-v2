@@ -13,22 +13,16 @@ export function generateStaticParams() {
   return newsEn.map((n) => ({ slug: n.slug }));
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { slug: string };
-}): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const article = newsEn.find((n) => n.slug === params.slug);
   if (!article) return {};
   return { title: article.title, description: article.excerpt };
 }
 
-export default function NewsDetailPage({
-  params,
-}: {
-  params: { slug: string };
-}) {
-  const { locale, dict } = getServerDictionary();
+export default async function NewsDetailPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
+  const { locale, dict } = await getServerDictionary();
   const article = getNews(locale).find((n) => n.slug === params.slug);
   if (!article) notFound();
 

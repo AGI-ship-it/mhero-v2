@@ -17,8 +17,8 @@ const POST_IMAGES: Record<string, string> = {
   "design-philosophy-behind-mhero": IMAGES.gallery.blogDesignPhilosophy,
 };
 
-export default function BlogListPage() {
-  const { locale, dict } = getServerDictionary();
+export default async function BlogListPage() {
+  const { locale, dict } = await getServerDictionary();
   const posts = getBlog(locale);
 
   return (

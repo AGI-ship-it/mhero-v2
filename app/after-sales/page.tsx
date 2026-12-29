@@ -17,8 +17,8 @@ const SERVICE_IMAGES: Record<string, string> = {
   "software-updates": IMAGES.models.serviceSoftware,
 };
 
-export default function AfterSalesPage() {
-  const { locale, dict } = getServerDictionary();
+export default async function AfterSalesPage() {
+  const { locale, dict } = await getServerDictionary();
   const services = getServices(locale);
 
   return (

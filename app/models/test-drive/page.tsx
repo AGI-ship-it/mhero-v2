@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: "Book a test drive for any MHERO model at your nearest showroom.",
 };
 
-export default function TestDrivePage() {
-  const { dict } = getServerDictionary();
+export default async function TestDrivePage() {
+  const { dict } = await getServerDictionary();
 
   const steps = [
     { title: dict.testDrive.privateSessionTitle, body: dict.testDrive.privateSessionBody },

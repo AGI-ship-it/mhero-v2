@@ -11,8 +11,8 @@ export const metadata: Metadata = {
   description: "How MHERO uses cookies across this website.",
 };
 
-export default function CookiesPolicyPage() {
-  const { dict } = getServerDictionary();
+export default async function CookiesPolicyPage() {
+  const { dict } = await getServerDictionary();
 
   const sections: PolicySection[] = dict.legal.cookiesSections.map((s, i) => ({
     id: `section-${i}`,

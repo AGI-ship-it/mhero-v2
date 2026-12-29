@@ -10,8 +10,8 @@ export const metadata: Metadata = {
   description: "Book a service appointment at an MHERO service centre.",
 };
 
-export default function BookServicePage() {
-  const { dict } = getServerDictionary();
+export default async function BookServicePage() {
+  const { dict } = await getServerDictionary();
 
   const stats = [
     { title: dict.afterSales.certifiedCentresTitle, body: dict.afterSales.certifiedCentresBody },
