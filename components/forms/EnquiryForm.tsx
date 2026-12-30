@@ -111,7 +111,7 @@ export default function EnquiryForm({ model }: { model: string }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 16, scale: 0.98 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="max-h-full w-full max-w-[626px] overflow-y-auto border border-white/10 bg-mhero-charcoal p-5 sm:p-8 text-white"
+              className="max-h-full w-full max-w-[626px] overflow-y-auto border border-white/10 bg-mhero-charcoal p-4 sm:p-8 text-white"
             >
               <div className="flex items-center justify-between">
                 <h3 className="heading-4">
@@ -131,7 +131,7 @@ export default function EnquiryForm({ model }: { model: string }) {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <FormField label={dict.forms.title} required error={errors.title?.message}>
                       <select className="input-field" autoComplete="honorific-prefix" {...register("title")}>
                         <option value="">—</option>
@@ -143,7 +143,7 @@ export default function EnquiryForm({ model }: { model: string }) {
                       </select>
                     </FormField>
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                     <FormField label={dict.forms.firstName} required error={errors.firstName?.message}>
                       <input className="input-field" autoComplete="given-name" {...register("firstName")} />
                     </FormField>
